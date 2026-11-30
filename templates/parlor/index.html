@@ -192,8 +192,8 @@
       {% endfor %}
     </div>
 
-    <div class="services-grid">
-      {% for service in services %}
+    <div class="services-grid home-mobile-slider">
+      {% for service in services|slice:":4" %}
         <div class="service-card" data-category="{{ service.category.slug }}">
           <div class="service-card-img">
             <a href="{% url 'parlor:service_detail' service.slug %}">
@@ -222,7 +222,7 @@
                   বিস্তারিত
                 </a>
                 <a 
-                  href="#booking-section" 
+                  href="{% url 'parlor:book' %}?service={{ service.id }}" 
                   class="btn btn-gold btn-sm btn-book-service"
                   data-service-id="{{ service.id }}"
                 >
@@ -233,6 +233,10 @@
           </div>
         </div>
       {% endfor %}
+    </div>
+
+    <div class="text-center section-cta-wrap">
+      <a href="{% url 'parlor:services' %}" class="btn btn-outline-gold">View All Services →</a>
     </div>
   </div>
 </section>
@@ -249,8 +253,8 @@
       </p>
     </div>
 
-    <div class="packages-grid">
-      {% for pkg in packages %}
+    <div class="packages-grid home-mobile-slider">
+      {% for pkg in packages|slice:":3" %}
         <div class="package-card {% if pkg.is_popular %}popular{% endif %}">
           {% if pkg.image %}
             <div class="package-img-wrap">
@@ -306,7 +310,7 @@
                 বিস্তারিত
               </a>
               <a 
-                href="#booking-section"
+                href="{% url 'parlor:book' %}?package={{ pkg.id }}"
                 class="btn btn-gold btn-book-package"
                 data-package-id="{{ pkg.id }}"
               >
@@ -317,187 +321,30 @@
         </div>
       {% endfor %}
     </div>
+
+    <div class="text-center section-cta-wrap">
+      <a href="{% url 'parlor:packages' %}" class="btn btn-outline-gold">View All Packages →</a>
+    </div>
   </div>
 </section>
 
-<!-- 7. APPOINTMENT BOOKING SYSTEM SECTION -->
+<!-- 7. APPOINTMENT BOOKING CTA BANNER SECTION -->
 <section class="section-padding booking-section" id="booking-section">
   <div class="container">
-    <div class="text-center">
+    <div class="home-booking-cta-banner">
       <span class="section-tag">Easy & Seamless Reservation</span>
-      <h2 class="section-title">Book Your <span>Appointment Now</span></h2>
+      <h2 class="section-title">Ready for Your <span>Royal Transformation?</span></h2>
       <div class="gold-divider"></div>
       <p class="section-subtitle">
-        Make your special day more beautiful. Select your makeup artist, choose your preferred package, and reserve your appointment with ease.
+        Reserve your bridal, party, or luxury parlour appointment online in under a minute with instant price estimation—no advance payment required.
       </p>
-    </div>
-
-    <div class="booking-card-wrapper">
-      <div class="booking-layout-grid">
-        <!-- Left: Booking Form -->
-        <div class="booking-form-pane">
-          <div class="booking-form-header">
-            <h3>Appointment Details</h3>
-            <p>Please enter your information to schedule your session with our master stylists.</p>
-          </div>
-
-          <form method="post" action="{% url 'parlor:home' %}#booking-section" id="appointmentForm">
-            {% csrf_token %}
-            <input type="hidden" name="submit_booking" value="1">
-
-            <div class="booking-form-grid">
-              <!-- Full Name -->
-              <div class="form-group">
-                <label class="form-label" for="{{ booking_form.customer_name.id_for_label }}">
-                  Full Name <span class="required">*</span>
-                </label>
-                {{ booking_form.customer_name }}
-                {% if booking_form.customer_name.errors %}
-                  <div style="color: #D9534F; font-size: 0.8rem; margin-top: 0.3rem;">
-                    {{ booking_form.customer_name.errors|striptags }}
-                  </div>
-                {% endif %}
-              </div>
-
-              <!-- Phone Number -->
-              <div class="form-group">
-                <label class="form-label" for="{{ booking_form.phone_number.id_for_label }}">
-                  Phone Number <span class="required">*</span>
-                </label>
-                {{ booking_form.phone_number }}
-                {% if booking_form.phone_number.errors %}
-                  <div style="color: #D9534F; font-size: 0.8rem; margin-top: 0.3rem;">
-                    {{ booking_form.phone_number.errors|striptags }}
-                  </div>
-                {% endif %}
-              </div>
-
-              <!-- Full Address -->
-              <div class="form-group full-width">
-                <label class="form-label" for="{{ booking_form.customer_address.id_for_label }}">
-                  Full Address / Location <span class="required">*</span>
-                </label>
-                {{ booking_form.customer_address }}
-                {% if booking_form.customer_address.errors %}
-                  <div style="color: #D9534F; font-size: 0.8rem; margin-top: 0.3rem;">
-                    {{ booking_form.customer_address.errors|striptags }}
-                  </div>
-                {% endif %}
-              </div>
-
-              <!-- Event Type -->
-              <div class="form-group">
-                <label class="form-label" for="{{ booking_form.event_type.id_for_label }}">
-                  Event Type <span class="required">*</span>
-                </label>
-                {{ booking_form.event_type }}
-              </div>
-
-              <!-- Makeup Package -->
-              <div class="form-group">
-                <label class="form-label" for="{{ booking_form.package.id_for_label }}">
-                  Makeup Package (Recommended)
-                </label>
-                {{ booking_form.package }}
-              </div>
-
-              <!-- Specific Service -->
-              <div class="form-group">
-                <label class="form-label" for="{{ booking_form.service.id_for_label }}">
-                  Specific Service (Optional)
-                </label>
-                {{ booking_form.service }}
-              </div>
-
-              <!-- Appointment Date -->
-              <div class="form-group">
-                <label class="form-label" for="{{ booking_form.appointment_date.id_for_label }}">
-                  Appointment Date <span class="required">*</span>
-                </label>
-                {{ booking_form.appointment_date }}
-                {% if booking_form.appointment_date.errors %}
-                  <div style="color: #D9534F; font-size: 0.8rem; margin-top: 0.3rem;">
-                    {{ booking_form.appointment_date.errors|striptags }}
-                  </div>
-                {% endif %}
-              </div>
-
-              <!-- Preferred Time -->
-              <div class="form-group">
-                <label class="form-label" for="{{ booking_form.preferred_time.id_for_label }}">
-                  Preferred Time Slot <span class="required">*</span>
-                </label>
-                {{ booking_form.preferred_time }}
-              </div>
-
-              <!-- Special Requests -->
-              <div class="form-group full-width">
-                <label class="form-label" for="{{ booking_form.special_requests.id_for_label }}">
-                  Additional Notes or Special Requests
-                </label>
-                {{ booking_form.special_requests }}
-              </div>
-            </div>
-
-            <!-- Confirmation Checkbox -->
-            <div class="checkbox-wrap">
-              {{ booking_form.agree_terms }}
-              <label class="checkbox-label" for="agree_terms">
-                I understand that this is an appointment reservation request. The studio team will contact me to confirm slot availability and details.
-              </label>
-            </div>
-            {% if booking_form.agree_terms.errors %}
-              <div style="color: #D9534F; font-size: 0.8rem; margin-bottom: 1rem;">
-                {{ booking_form.agree_terms.errors|striptags }}
-              </div>
-            {% endif %}
-
-            <!-- Submit Button -->
-            <button type="submit" class="btn btn-gold btn-lg" style="width: 100%;">
-              <span>Confirm Booking Request</span>
-            </button>
-          </form>
-        </div>
-
-        <!-- Right: Live Booking Summary -->
-        <div class="booking-summary-pane">
-          <div class="summary-header">
-            <h4>Booking Summary</h4>
-            <p>Live calculated estimate</p>
-          </div>
-
-          <div class="summary-details-list">
-            <div class="summary-detail-item">
-              <span class="summary-detail-label">Artist:</span>
-              <span class="summary-detail-val" id="summary-artist">Any Senior Stylist</span>
-            </div>
-
-            <div class="summary-detail-item">
-              <span class="summary-detail-label">Selected Package:</span>
-              <span class="summary-detail-val text-gold" id="summary-package">None Selected</span>
-            </div>
-
-            <div class="summary-detail-item">
-              <span class="summary-detail-label">Service Choice:</span>
-              <span class="summary-detail-val" id="summary-service">Standard Appointment</span>
-            </div>
-          </div>
-
-          <!-- Included Package Features Preview (updates via JS) -->
-          <div class="summary-features-preview" id="summary-features-box" style="display: none;">
-            <h5>Included in This Package:</h5>
-            <ul id="summary-features-list"></ul>
-          </div>
-
-          <div class="summary-total-box">
-            <span class="total-title">Estimated Total:</span>
-            <span class="total-amount" id="summary-total">৳0</span>
-          </div>
-
-          <div class="booking-guarantee-note">
-            🛡️ <strong>Trust Guarantee:</strong> No immediate online advance payment required to submit a booking inquiry. Our salon coordinator will verify and confirm your date.
-          </div>
-        </div>
+      <div class="home-booking-cta-actions">
+        <a href="{% url 'parlor:book' %}" class="btn btn-gold btn-lg">
+          Book Appointment Now →
+        </a>
+        <a href="{% url 'parlor:track_booking' %}" class="btn btn-outline-gold btn-lg">
+          Track Existing Booking
+        </a>
       </div>
     </div>
   </div>
@@ -527,8 +374,8 @@
       <button class="gallery-filter-btn" data-filter="hair">Hair & Draping</button>
     </div>
 
-    <div class="gallery-grid">
-      {% for item in gallery_items %}
+    <div class="gallery-grid home-mobile-slider">
+      {% for item in gallery_items|slice:":6" %}
         <div class="gallery-card" data-category="{{ item.category }}">
           <img src="{{ item.image }}" alt="{{ item.title }}" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=600&auto=format&fit=crop&q=80';">
           <div class="gallery-overlay">
@@ -538,6 +385,10 @@
           </div>
         </div>
       {% endfor %}
+    </div>
+
+    <div class="text-center section-cta-wrap">
+      <a href="{% url 'parlor:gallery' %}" class="btn btn-outline-gold">Explore Full Gallery →</a>
     </div>
   </div>
 </section>
@@ -554,8 +405,8 @@
       </p>
     </div>
 
-    <div class="testimonials-grid">
-      {% for review in testimonials %}
+    <div class="testimonials-grid home-mobile-slider">
+      {% for review in testimonials|slice:":4" %}
         <div class="testimonial-card">
           <div class="testimonial-stars">
             {% for s in review.stars %}★{% endfor %}

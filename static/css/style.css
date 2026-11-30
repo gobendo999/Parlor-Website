@@ -2936,3 +2936,110 @@ textarea.form-control {
   width: 100% !important;
 }
 
+/* ==========================================================================
+   HOME PAGE COMPACT CTA BANNER & MOBILE HORIZONTAL SLIDERS
+   ========================================================================== */
+.section-cta-wrap {
+  margin-top: 2.2rem;
+}
+
+.home-booking-cta-banner {
+  background: linear-gradient(135deg, #FFFDF7 0%, #FDF4E3 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.38);
+  border-radius: 22px;
+  padding: 3rem 2rem;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(74, 44, 42, 0.08);
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.home-booking-cta-banner .section-subtitle {
+  margin: 0 auto 1.8rem auto;
+  max-width: 640px;
+}
+
+.home-booking-cta-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .home-booking-cta-banner {
+    padding: 2rem 1.2rem;
+    border-radius: 16px;
+  }
+
+  .home-booking-cta-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .home-booking-cta-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Smooth Horizontal Swipe Slider on Home Page Mobile */
+  .services-grid.home-mobile-slider,
+  .packages-grid.home-mobile-slider,
+  .gallery-grid.home-mobile-slider,
+  .testimonials-grid.home-mobile-slider {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 1rem;
+    padding: 0.25rem 0.25rem 1rem 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .services-grid.home-mobile-slider::-webkit-scrollbar,
+  .packages-grid.home-mobile-slider::-webkit-scrollbar,
+  .gallery-grid.home-mobile-slider::-webkit-scrollbar,
+  .testimonials-grid.home-mobile-slider::-webkit-scrollbar {
+    display: none;
+  }
+
+  .services-grid.home-mobile-slider > .service-card,
+  .packages-grid.home-mobile-slider > .package-card,
+  .testimonials-grid.home-mobile-slider > .testimonial-card {
+    flex: 0 0 82%;
+    max-width: 320px;
+    scroll-snap-align: start;
+    margin: 0;
+  }
+
+  .gallery-grid.home-mobile-slider > .gallery-card {
+    flex: 0 0 74%;
+    max-width: 280px;
+    height: 240px;
+    scroll-snap-align: start;
+  }
+
+  .section-cta-wrap {
+    margin-top: 1.4rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .services-grid.home-mobile-slider > .service-card,
+  .packages-grid.home-mobile-slider > .package-card,
+  .testimonials-grid.home-mobile-slider > .testimonial-card {
+    flex: 0 0 86%;
+    max-width: 270px;
+  }
+
+  .gallery-grid.home-mobile-slider > .gallery-card {
+    flex: 0 0 80%;
+    max-width: 245px;
+    height: 215px;
+  }
+}
+
