@@ -102,7 +102,7 @@ button, input, select, textarea {
 .text-dark { color: var(--deep-brown); }
 
 .section-padding {
-  padding: 5rem 0;
+  padding: 3.6rem 0;
 }
 
 .section-padding-sm {
@@ -2937,17 +2937,28 @@ textarea.form-control {
 }
 
 /* ==========================================================================
-   HOME PAGE COMPACT CTA BANNER & MOBILE HORIZONTAL SLIDERS
+   HOME PAGE COMPACT CTA BANNER, 3-COL GRID & MOBILE HORIZONTAL SLIDERS
    ========================================================================== */
 .section-cta-wrap {
-  margin-top: 2.2rem;
+  margin-top: 1.8rem;
+}
+
+.mobile-swipe-hint {
+  display: none;
+}
+
+@media (min-width: 993px) {
+  .home-grid-3 {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 1.75rem;
+  }
 }
 
 .home-booking-cta-banner {
   background: linear-gradient(135deg, #FFFDF7 0%, #FDF4E3 100%);
   border: 1.5px solid rgba(212, 175, 55, 0.38);
   border-radius: 22px;
-  padding: 3rem 2rem;
+  padding: 2.6rem 2rem;
   text-align: center;
   box-shadow: 0 12px 32px rgba(74, 44, 42, 0.08);
   max-width: 920px;
@@ -2955,7 +2966,7 @@ textarea.form-control {
 }
 
 .home-booking-cta-banner .section-subtitle {
-  margin: 0 auto 1.8rem auto;
+  margin: 0 auto 1.6rem auto;
   max-width: 640px;
 }
 
@@ -2968,15 +2979,58 @@ textarea.form-control {
 }
 
 @media (max-width: 768px) {
+  .section-padding {
+    padding: 2.3rem 0;
+  }
+
+  .section-subtitle {
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-section {
+    padding: 1.8rem 0 2.2rem 0;
+  }
+
+  .stats-strip {
+    padding: 1.4rem 0;
+  }
+
+  .about-images-composition {
+    margin-bottom: 1.6rem;
+  }
+
+  .mobile-swipe-hint {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--dark-gold);
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    padding: 0.28rem 0.85rem;
+    border-radius: 50px;
+    margin: 0 auto 0.9rem auto;
+  }
+
+  .text-center + .mobile-swipe-hint,
+  .mobile-swipe-hint {
+    display: table;
+    margin: 0 auto 0.9rem auto;
+  }
+
   .home-booking-cta-banner {
-    padding: 2rem 1.2rem;
+    padding: 1.8rem 1.15rem;
     border-radius: 16px;
   }
 
   .home-booking-cta-actions {
     flex-direction: column;
     width: 100%;
-    gap: 0.75rem;
+    gap: 0.7rem;
   }
 
   .home-booking-cta-actions .btn {
@@ -2984,7 +3038,7 @@ textarea.form-control {
     justify-content: center;
   }
 
-  /* Smooth Horizontal Swipe Slider on Home Page Mobile */
+  /* Edge-to-Edge Smooth Horizontal Swipe Slider on Home Page Mobile */
   .services-grid.home-mobile-slider,
   .packages-grid.home-mobile-slider,
   .gallery-grid.home-mobile-slider,
@@ -2994,10 +3048,14 @@ textarea.form-control {
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x mandatory;
+    scroll-padding-left: 1.25rem;
     -webkit-overflow-scrolling: touch;
-    gap: 1rem;
-    padding: 0.25rem 0.25rem 1rem 0.25rem;
+    gap: 0.95rem;
+    margin-left: -1.25rem;
+    margin-right: -1.25rem;
+    padding: 0.35rem 1.25rem 1.15rem 1.25rem;
     scrollbar-width: none;
+    align-items: stretch;
   }
 
   .services-grid.home-mobile-slider::-webkit-scrollbar,
@@ -3010,36 +3068,80 @@ textarea.form-control {
   .services-grid.home-mobile-slider > .service-card,
   .packages-grid.home-mobile-slider > .package-card,
   .testimonials-grid.home-mobile-slider > .testimonial-card {
-    flex: 0 0 82%;
-    max-width: 320px;
+    flex: 0 0 80%;
+    max-width: 310px;
     scroll-snap-align: start;
     margin: 0;
+    box-shadow: 0 8px 22px rgba(59, 38, 24, 0.08);
+  }
+
+  .services-grid.home-mobile-slider .service-card-img {
+    height: 185px;
+  }
+
+  .services-grid.home-mobile-slider .service-card-body {
+    padding: 1rem 1.1rem;
+  }
+
+  .packages-grid.home-mobile-slider .package-img-wrap {
+    height: 180px;
+  }
+
+  .packages-grid.home-mobile-slider .package-card-content {
+    padding: 1.1rem;
+  }
+
+  .testimonials-grid.home-mobile-slider .testimonial-card {
+    padding: 1.25rem;
   }
 
   .gallery-grid.home-mobile-slider > .gallery-card {
-    flex: 0 0 74%;
-    max-width: 280px;
-    height: 240px;
+    flex: 0 0 72%;
+    max-width: 270px;
+    height: 230px;
     scroll-snap-align: start;
+    box-shadow: 0 8px 20px rgba(59, 38, 24, 0.1);
   }
 
   .section-cta-wrap {
-    margin-top: 1.4rem;
+    margin-top: 1.15rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .services-grid.home-mobile-slider,
+  .packages-grid.home-mobile-slider,
+  .gallery-grid.home-mobile-slider,
+  .testimonials-grid.home-mobile-slider {
+    margin-left: -1rem;
+    margin-right: -1rem;
+    padding: 0.35rem 1rem 1.1rem 1rem;
+    scroll-padding-left: 1rem;
   }
 }
 
 @media (max-width: 375px) {
+  .services-grid.home-mobile-slider,
+  .packages-grid.home-mobile-slider,
+  .gallery-grid.home-mobile-slider,
+  .testimonials-grid.home-mobile-slider {
+    margin-left: -0.65rem;
+    margin-right: -0.65rem;
+    padding: 0.35rem 0.65rem 1rem 0.65rem;
+    scroll-padding-left: 0.65rem;
+  }
+
   .services-grid.home-mobile-slider > .service-card,
   .packages-grid.home-mobile-slider > .package-card,
   .testimonials-grid.home-mobile-slider > .testimonial-card {
-    flex: 0 0 86%;
-    max-width: 270px;
+    flex: 0 0 84%;
+    max-width: 265px;
   }
 
   .gallery-grid.home-mobile-slider > .gallery-card {
-    flex: 0 0 80%;
-    max-width: 245px;
-    height: 215px;
+    flex: 0 0 78%;
+    max-width: 240px;
+    height: 210px;
   }
 }
 
