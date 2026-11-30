@@ -74,9 +74,11 @@
           <span>Book Now</span>
         </a>
         <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu" type="button" aria-expanded="false" aria-controls="mobileNavDrawer">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
+          <span class="hamburger-box">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </span>
         </button>
       </div>
     </div>
@@ -90,21 +92,26 @@
         <h3>Nishi <span>Artistry</span></h3>
         <p>Your Beauty, Our Priority</p>
       </div>
-      <button class="drawer-close-btn" id="closeDrawerBtn" aria-label="Close menu" type="button">&times;</button>
+      <button class="drawer-close-btn" id="closeDrawerBtn" aria-label="Close menu" type="button">
+        <span class="hamburger-box active-cross">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
     </div>
     <nav class="drawer-links">
-      <a href="{% url 'parlor:home' %}" class="{% if active_page == 'home' %}active{% endif %}">🏠 Home</a>
-      <a href="{% url 'parlor:about' %}" class="{% if active_page == 'about' %}active{% endif %}">✨ About Us</a>
-      <a href="{% url 'parlor:services' %}" class="{% if active_page == 'services' %}active{% endif %}">💄 Parlour Services</a>
-      <a href="{% url 'parlor:packages' %}" class="{% if active_page == 'packages' %}active{% endif %}">👑 Luxury Packages</a>
-      <a href="{% url 'parlor:gallery' %}" class="{% if active_page == 'gallery' %}active{% endif %}">📸 Transformation Gallery</a>
-      <a href="{% url 'parlor:home' %}#reviews-section">⭐ Customer Reviews</a>
-      <a href="{% url 'parlor:track_booking' %}">🔍 Track My Booking</a>
-      <a href="{% url 'parlor:home' %}#contact-section">📍 Contact Us</a>
+      <a href="{% url 'parlor:home' %}" class="{% if active_page == 'home' %}active{% endif %}">Home</a>
+      <a href="{% url 'parlor:about' %}" class="{% if active_page == 'about' %}active{% endif %}">About Us</a>
+      <a href="{% url 'parlor:services' %}" class="{% if active_page == 'services' %}active{% endif %}">Parlour Services</a>
+      <a href="{% url 'parlor:packages' %}" class="{% if active_page == 'packages' %}active{% endif %}">Luxury Packages</a>
+      <a href="{% url 'parlor:gallery' %}" class="{% if active_page == 'gallery' %}active{% endif %}">Transformation Gallery</a>
+      <a href="{% url 'parlor:home' %}#reviews-section">Customer Reviews</a>
+      <a href="{% url 'parlor:track_booking' %}">Track My Booking</a>
+      <a href="{% url 'parlor:home' %}#contact-section">Contact Us</a>
     </nav>
     <div class="drawer-footer">
       <a href="{% url 'parlor:book' %}" class="btn btn-gold w-100">Book Appointment Now</a>
-      <a href="{{ salon_phone_tel }}" class="btn btn-outline-gold w-100">📞 Call +880 1904-423317</a>
+      <a href="{{ salon_phone_tel }}" class="btn btn-outline-gold w-100">Call: +880 1904-423317</a>
     </div>
   </aside>
 
