@@ -73,8 +73,10 @@
         <a href="{% url 'parlor:book' %}" class="btn btn-gold btn-sm">
           <span>Book Now</span>
         </a>
-        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu">
-          ☰
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu" type="button" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
         </button>
       </div>
     </div>
@@ -82,29 +84,29 @@
 
   <!-- Mobile Drawer -->
   <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
-  <div class="mobile-nav-drawer" id="mobileNavDrawer">
-    <div style="display: flex; justify-content: space-between; align-items: center;">
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-header">
       <div class="brand-text">
-        <h3 style="font-size: 1.3rem;">Nishi <span style="color: var(--lux-gold);">Artistry</span></h3>
-        <p style="font-size: 0.7rem; color: var(--dark-gold);">Your Beauty, Our Priority</p>
+        <h3>Nishi <span>Artistry</span></h3>
+        <p>Your Beauty, Our Priority</p>
       </div>
-      <button id="closeDrawerBtn" style="background: none; border: none; font-size: 1.8rem; cursor: pointer;">✕</button>
+      <button class="drawer-close-btn" id="closeDrawerBtn" aria-label="Close menu" type="button">&times;</button>
     </div>
-    <div class="drawer-links">
-      <a href="{% url 'parlor:home' %}">Home</a>
-      <a href="{% url 'parlor:about' %}">About Us</a>
-      <a href="{% url 'parlor:services' %}">Parlour Services</a>
-      <a href="{% url 'parlor:packages' %}">Luxury Packages</a>
-      <a href="{% url 'parlor:gallery' %}">Transformation Gallery</a>
-      <a href="{% url 'parlor:home' %}#reviews-section">Customer Reviews</a>
-      <a href="{% url 'parlor:track_booking' %}">Track My Booking</a>
-      <a href="{% url 'parlor:home' %}#contact-section">Contact Us</a>
+    <nav class="drawer-links">
+      <a href="{% url 'parlor:home' %}" class="{% if active_page == 'home' %}active{% endif %}">🏠 Home</a>
+      <a href="{% url 'parlor:about' %}" class="{% if active_page == 'about' %}active{% endif %}">✨ About Us</a>
+      <a href="{% url 'parlor:services' %}" class="{% if active_page == 'services' %}active{% endif %}">💄 Parlour Services</a>
+      <a href="{% url 'parlor:packages' %}" class="{% if active_page == 'packages' %}active{% endif %}">👑 Luxury Packages</a>
+      <a href="{% url 'parlor:gallery' %}" class="{% if active_page == 'gallery' %}active{% endif %}">📸 Transformation Gallery</a>
+      <a href="{% url 'parlor:home' %}#reviews-section">⭐ Customer Reviews</a>
+      <a href="{% url 'parlor:track_booking' %}">🔍 Track My Booking</a>
+      <a href="{% url 'parlor:home' %}#contact-section">📍 Contact Us</a>
+    </nav>
+    <div class="drawer-footer">
+      <a href="{% url 'parlor:book' %}" class="btn btn-gold w-100">Book Appointment Now</a>
+      <a href="{{ salon_phone_tel }}" class="btn btn-outline-gold w-100">📞 Call +880 1904-423317</a>
     </div>
-    <div style="margin-top: auto; padding-top: 1.5rem; border-top: 1px solid rgba(212, 175, 55, 0.3);">
-      <a href="{% url 'parlor:book' %}" class="btn btn-gold" style="width: 100%; margin-bottom: 0.8rem;">Book Appointment Now</a>
-      <a href="{{ salon_phone_tel }}" class="btn btn-outline-gold" style="width: 100%;">📞 Call +880 1904-423317</a>
-    </div>
-  </div>
+  </aside>
 
   <!-- FLASH MESSAGES -->
   {% if messages %}

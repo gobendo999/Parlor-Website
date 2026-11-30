@@ -3,8 +3,22 @@
  * Handles dynamic booking prefill, live calculator, portfolio filters, modal previews, and mobile nav.
  */
 
-document.addEventListener('DOMContentLoaded', function () {
-  // 1. Mobile Navigation Toggle
+function initMain() {
+  // 1. Sticky Navbar Dynamic Scroll State
+  const mainHeader = document.querySelector('.main-header');
+  if (mainHeader) {
+    const onScroll = () => {
+      if (window.scrollY > 20) {
+        mainHeader.classList.add('is-scrolled');
+      } else {
+        mainHeader.classList.remove('is-scrolled');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll(); // initialize on page load
+  }
+
+  // 2. Mobile Navigation Toggle & Drawer
   const mobileToggle = document.getElementById('mobileNavToggle');
   const drawer = document.getElementById('mobileNavDrawer');
   const backdrop = document.getElementById('mobileNavBackdrop');
@@ -14,6 +28,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (drawer && backdrop) {
       drawer.classList.add('open');
       backdrop.classList.add('open');
+      if (mobileToggle) {
+        mobileToggle.classList.add('active');
+        mobileToggle.setAttribute('aria-expanded', 'true');
+      }
+      drawer.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
     }
   }
@@ -22,21 +41,56 @@ document.addEventListener('DOMContentLoaded', function () {
     if (drawer && backdrop) {
       drawer.classList.remove('open');
       backdrop.classList.remove('open');
+      if (mobileToggle) {
+        mobileToggle.classList.remove('active');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      }
+      drawer.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
     }
   }
 
-  if (mobileToggle) mobileToggle.addEventListener('click', openDrawer);
-  if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
-  if (backdrop) backdrop.addEventListener('click', closeDrawer);
+  if (mobileToggle) {
+    mobileToggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (drawer && drawer.classList.contains('open')) {
+        closeDrawer();
+      } else {
+        openDrawer();
+      }
+    });
+  }
+
+  if (closeDrawerBtn) {
+    closeDrawerBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeDrawer();
+    });
+  }
+
+  if (backdrop) {
+    backdrop.addEventListener('click', function (e) {
+      e.preventDefault();
+      closeDrawer();
+    });
+  }
+
+  // Close drawer on ESC key
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) {
+      closeDrawer();
+    }
+  });
 
   // Close drawer when any link is clicked
-  const drawerLinks = document.querySelectorAll('.drawer-links a');
+  const drawerLinks = document.querySelectorAll('.drawer-links a, .drawer-footer a');
   drawerLinks.forEach(link => {
     link.addEventListener('click', closeDrawer);
   });
 
-  // 2. Prevent past dates in appointment date input
+  // 3. Prevent past dates in appointment date input
   const dateInput = document.getElementById('appointment_date');
   if (dateInput) {
     const today = new Date().toISOString().split('T')[0];
@@ -307,4 +361,11 @@ document.addEventListener('DOMContentLoaded', function () {
       setTimeout(() => alert.remove(), 500);
     });
   }, 5000);
-});
+}
+
+// Robust execution check
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initMain);
+} else {
+  initMain();
+}
